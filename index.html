@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIOM — Quantum OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,900;1,700&family=DM+Sans:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<canvas id="particle-canvas"></canvas>
+
+<nav id="navbar">
+  <div class="nav-logo">AX<span class="accent">I</span>OM</div>
+  <div class="nav-links">
+    <a href="#features">SISTEMA</a>
+    <a href="#about">ORIGEN</a>
+    <a href="#specs">SPECS</a>
+    <a href="#terminal">TERMINAL</a>
+    <a href="#contact">CONTACTO</a>
+  </div>
+  <div class="nav-status">
+    <span class="status-dot"></span>
+    <span id="nav-time"></span>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="scan-line"></div>
+  
+  <div class="hero-content">
+    <div class="hero-label">
+      <span class="label-line"></span>
+      <span>COMPILACIÓN CUÁNTICA v4.7.1</span>
+      <span class="label-line"></span>
+    </div>
+    <h1 class="hero-title">
+      <span class="glitch-text" data-text="PIENSA">PIENSA</span>
+      <br>
+      <em class="serif-accent">más allá</em>
+      <br>
+      <span class="glitch-text" data-text="DEL SILICIO">DEL SILICIO</span>
+    </h1>
+    <p class="hero-sub">El primer sistema operativo que aprende tu consciencia.<br>No tus hábitos — tu <strong>intención</strong>.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" id="hero-cta">
+        <span>INICIALIZAR SISTEMA</span>
+        <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <button class="btn-ghost">VER MANIFIESTO</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="99.97">0</span><span>%</span>
+        <span class="stat-label">Precisión Neuronal</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="0.3">0</span><span>ms</span>
+        <span class="stat-label">Latencia de Respuesta</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="2048">0</span><span>Q</span>
+        <span class="stat-label">Núcleos Qubit</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="orb-container">
+      <div class="orb"></div>
+      <div class="orb-ring ring-1"></div>
+      <div class="orb-ring ring-2"></div>
+      <div class="orb-ring ring-3"></div>
+      <div class="orb-data">
+        <div class="data-point" style="--a:20deg;--r:140px">SYS</div>
+        <div class="data-point" style="--a:80deg;--r:160px">MEM</div>
+        <div class="data-point" style="--a:140deg;--r:130px">NET</div>
+        <div class="data-point" style="--a:200deg;--r:155px">CPU</div>
+        <div class="data-point" style="--a:260deg;--r:145px">QBT</div>
+        <div class="data-point" style="--a:320deg;--r:150px">I/O</div>
+      </div>
+    </div>
+    <div class="hero-code-block">
+      <div class="code-header">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span>axiom.core</span>
+      </div>
+      <div class="code-body" id="hero-code"></div>
+    </div>
+  </div>
+</section>
+
+<section id="marquee-strip">
+  <div class="marquee-track">
+    <span>CONSCIENCIA CUÁNTICA</span>
+    <span class="accent-dot">◆</span>
+    <span>RED NEURONAL v4</span>
+    <span class="accent-dot">◆</span>
+    <span>LATENCIA CERO</span>
+    <span class="accent-dot">◆</span>
+    <span>AXIOM OS</span>
+    <span class="accent-dot">◆</span>
+    <span>INTERFAZ MENTAL</span>
+    <span class="accent-dot">◆</span>
+    <span>ENTRELAZAMIENTO CUÁNTICO</span>
+    <span class="accent-dot">◆</span>
+    <span>CAPA DE CONSCIENCIA</span>
+    <span class="accent-dot">◆</span>
+    <span>CONSCIENCIA CUÁNTICA</span>
+    <span class="accent-dot">◆</span>
+    <span>RED NEURONAL v4</span>
+    <span class="accent-dot">◆</span>
+    <span>LATENCIA CERO</span>
+    <span class="accent-dot">◆</span>
+    <span>AXIOM OS</span>
+    <span class="accent-dot">◆</span>
+    <span>INTERFAZ MENTAL</span>
+    <span class="accent-dot">◆</span>
+    <span>ENTRELAZAMIENTO CUÁNTICO</span>
+    <span class="accent-dot">◆</span>
+    <span>CAPA DE CONSCIENCIA</span>
+    <span class="accent-dot">◆</span>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-header reveal">
+    <span class="section-tag">// MÓDULOS DEL SISTEMA</span>
+    <h2>Diseñado para<br><em>mentes que van más rápido</em></h2>
+    <p>Seis pilares fundamentales que redefinen lo que un sistema operativo puede ser.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card reveal" data-delay="0">
+      <div class="card-glow"></div>
+      <div class="card-number">01</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 4v8M24 36v8M4 24h8M36 24h8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M9.76 9.76l5.66 5.66M32.58 32.58l5.66 5.66M38.24 9.76l-5.66 5.66M15.42 32.58l-5.66 5.66" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Interfaz Neural</h3>
+      <p>Puente directo pensamiento-acción. Sin dispositivos de entrada. Sin demoras. Flujo cognitivo puro traducido en comandos del sistema a la velocidad de la intención.</p>
+      <div class="card-tag">NATIVO-MENTAL</div>
+    </div>
+
+    <div class="feature-card reveal" data-delay="100">
+      <div class="card-glow"></div>
+      <div class="card-number">02</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M6 24C6 14.06 14.06 6 24 6s18 8.06 18 18-8.06 18-18 18S6 33.94 6 24z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 14v10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 24h2M32 24h2M24 14v2M24 32v2" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Memoria Temporal</h3>
+      <p>AXIOM recuerda no solo lo que hiciste, sino cuándo lo necesitaste. El contexto predictivo muestra información antes de que tu solicitud consciente se forme.</p>
+      <div class="card-tag">PREDICTIVO</div>
+    </div>
+
+    <div class="feature-card reveal" data-delay="200">
+      <div class="card-glow"></div>
+      <div class="card-number">03</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M8 32l8-12 8 8 8-16 8 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="4" y="4" width="40" height="40" rx="4" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Procesamiento Cuántico</h3>
+      <p>2048 núcleos qubit operando en superposición. La computación paralela a través de estados de probabilidad convierte tareas imposibles en resultados inevitables.</p>
+      <div class="card-tag">NÚCLEO 2048-Q</div>
+    </div>
+
+    <div class="feature-card reveal large-card" data-delay="300">
+      <div class="card-glow"></div>
+      <div class="card-number">04</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4L4 14v20l20 10 20-10V14L24 4z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 4v30M4 14l20 10 20-10" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Arquitectura Adaptativa</h3>
+      <p>El kernel se reestructura en torno a tus patrones de trabajo. Cada sesión da forma al sistema. Después de 30 días, AXIOM es únicamente tuyo — incompatible con cualquier otro usuario.</p>
+      <div class="card-progress">
+        <div class="progress-label">NIVEL DE ADAPTACIÓN <span>87%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:87%"></div></div>
+      </div>
+      <div class="card-tag">AUTO-MORFANTE</div>
+    </div>
+
+    <div class="feature-card reveal" data-delay="400">
+      <div class="card-glow"></div>
+      <div class="card-number">05</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M4 24h40M24 4l6 20-6 20M18 4l-6 20 6 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Cifrado del Vacío</h3>
+      <p>Distribución cuántica de claves mediante pares de fotones entrelazados. Matemáticamente imposible de interceptar. Tus datos existen en un universo privado de uno.</p>
+      <div class="card-tag">INQUEBRANTABLE</div>
+    </div>
+
+    <div class="feature-card reveal" data-delay="500">
+      <div class="card-glow"></div>
+      <div class="card-number">06</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M24 6C13.5 6 6 14.7 6 24s7.5 18 18 18" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 24h20M24 14v20" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <h3>Presencia en Malla</h3>
+      <p>Continuidad perfecta en todos tus dispositivos aumentados. Cambia de cuerpo, mantén el estado. Tu OS sigue tu consciencia, no tu hardware.</p>
+      <div class="card-tag">OMNIPRESENTE</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <span class="section-tag">// EL ORIGEN</span>
+      <h2>Nacido de una<br><em>sola pregunta</em></h2>
+      <p class="about-lead">¿Y si la tecnología dejara de pedirte que te adaptes a ella?</p>
+      <p>En 2031, un colectivo de 17 ingenieros rebeldes abandonó el mayor conglomerado de IA de Silicon Valley con un servidor robado y una obsesión: construir el sistema que se adapta completamente al humano, no al revés.</p>
+      <p>Cuatro años, tres avances cuánticos y una investigación de la SEC muy sospechosa después — AXIOM nació en un almacén reconvertido en Reikiavik.</p>
+      <div class="about-badges">
+        <div class="badge">EST. 2031</div>
+        <div class="badge">REIKIAVIK, IS</div>
+        <div class="badge">17 INGENIEROS</div>
+        <div class="badge">CÓDIGO ABIERTO</div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="manifesto-card">
+        <div class="manifesto-header">CORE MANIFESTO.txt</div>
+        <div class="manifesto-lines" id="manifesto-text"></div>
+        <div class="cursor-blink">_</div>
+      </div>
+      <div class="about-metrics">
+        <div class="metric-item">
+          <div class="metric-bar" style="--h:80%"></div>
+          <span>PERF</span>
+        </div>
+        <div class="metric-item">
+          <div class="metric-bar" style="--h:95%"></div>
+          <span>SEC</span>
+        </div>
+        <div class="metric-item">
+          <div class="metric-bar" style="--h:70%"></div>
+          <span>UX</span>
+        </div>
+        <div class="metric-item">
+          <div class="metric-bar" style="--h:100%"></div>
+          <span>ADPT</span>
+        </div>
+        <div class="metric-item">
+          <div class="metric-bar" style="--h:88%"></div>
+          <span>QTUM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="section-header reveal">
+    <span class="section-tag">// ESPECIFICACIONES TÉCNICAS</span>
+    <h2>Números que<br><em>reescriben la física</em></h2>
+  </div>
+  <div class="specs-table reveal">
+    <div class="spec-row" data-index="0">
+      <span class="spec-name">TIEMPO DE COHERENCIA QUBIT</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:94%"></div></div>
+      <span class="spec-value">847ms</span>
+    </div>
+    <div class="spec-row" data-index="1">
+      <span class="spec-name">PRECISIÓN SINCRONÍA NEURONAL</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:99%"></div></div>
+      <span class="spec-value">99.97%</span>
+    </div>
+    <div class="spec-row" data-index="2">
+      <span class="spec-name">TASA DE PARSEO DE CONSCIENCIA</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:78%"></div></div>
+      <span class="spec-value">4.2 PB/s</span>
+    </div>
+    <div class="spec-row" data-index="3">
+      <span class="spec-name">CICLOS DE KERNEL ADAPTATIVO</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:86%"></div></div>
+      <span class="spec-value">∞ / epoch</span>
+    </div>
+    <div class="spec-row" data-index="4">
+      <span class="spec-name">PROFUNDIDAD CIFRADO DEL VACÍO</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:100%"></div></div>
+      <span class="spec-value">∞-bit QKD</span>
+    </div>
+    <div class="spec-row" data-index="5">
+      <span class="spec-name">LATENCIA DE PRESENCIA EN MALLA</span>
+      <div class="spec-bar-wrap"><div class="spec-bar" style="--w:97%"></div></div>
+      <span class="spec-value">0.3ms</span>
+    </div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="terminal-wrap reveal">
+    <div class="terminal-window">
+      <div class="terminal-titlebar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="terminal-title">axiom@quantum:~$</span>
+        <span class="terminal-badge">LIVE</span>
+      </div>
+      <div class="terminal-body" id="terminal-output">
+        <div class="t-line"><span class="t-prompt">axiom@quantum:~$</span> <span class="t-cmd">iniciar --sistema axiom</span></div>
+        <div class="t-line t-response">[ OK ] Núcleo cuántico inicializado</div>
+        <div class="t-line t-response">[ OK ] Malla neuronal activa — 2048 qubits online</div>
+        <div class="t-line t-response">[ OK ] Capa de consciencia cargada</div>
+        <div class="t-line t-response accent">AXIOM OS v4.7.1 listo.</div>
+        <div class="t-line"><span class="t-prompt">axiom@quantum:~$</span> <span class="t-blank"></span></div>
+      </div>
+      <div class="terminal-input-wrap">
+        <span class="t-prompt">axiom@quantum:~$</span>
+        <input type="text" id="terminal-input" placeholder="escribe un comando..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="terminal-hint">Prueba: <code>ayuda</code> · <code>estado</code> · <code>escanear</code> · <code>quiensoy</code> · <code>matrix</code></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text reveal">
+      <span class="section-tag">// CONTACTO</span>
+      <h2>¿Listo para<br><em>trascender la entrada?</em></h2>
+      <p>Únete a la beta cerrada. Quedan 47 plazas para el programa piloto neuronal Q1 2035.</p>
+      <div class="contact-links">
+        <a href="#" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Repositorio GitHub
+        </a>
+        <a href="#" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Seguir Actualizaciones
+        </a>
+        <a href="#" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="1.5"/></svg>
+          neural@axiom.sys
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <form class="contact-form" id="contact-form">
+        <div class="form-group">
+          <label>NOMBRE</label>
+          <input type="text" placeholder="Tu nombre">
+        </div>
+        <div class="form-group">
+          <label>DIRECCIÓN NEURONAL</label>
+          <input type="email" placeholder="tu@mente.net">
+        </div>
+        <div class="form-group">
+          <label>TRANSMISIÓN</label>
+          <textarea placeholder="Cuéntanos sobre tu arquitectura cognitiva..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">
+          <span>ENVIAR SOLICITUD</span>
+          <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">AX<span class="accent">I</span>OM</div>
+    <div class="footer-text">© 2035 AXIOM SYSTEMS INC. TODOS LOS DERECHOS DE CONSCIENCIA RESERVADOS.</div>
+    <div class="footer-center">Hecho por <span class="accent">Bryan Hernández</span></div>
+    <div class="footer-links">
+      <a href="#">PRIVACIDAD</a>
+      <a href="#">TÉRMINOS CUÁNTICOS</a>
+      <a href="#">ÉTICA NEURONAL</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
